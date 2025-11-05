@@ -47,48 +47,112 @@ VarZ_Save( BIN, Bytes, A_Temp . "\procreate_timelapse_export_BANNER.png" )
 VarSetcapacity( PNGDATA, 0 )
 
 Gui -MaximizeBox
-Gui Color, White
+Gui Color, F0F0F0
 Gui Add, Picture, x0 y0, %A_Temp%\procreate_timelapse_export_BANNER.png
 
 ; // INTRODUCTION
-Gui Add, GroupBox, x8 y88 w461 h91, Introduction
-;Gui Add, Text, x32 y112 w299 h58, Batch exporting all the Procreate footage is no easy process.`nClick the "More info" button for a set of instructions.`n`nScripted by iairu in 2020.
-Gui Add, Text, x32 y112 w299 h58, Export all .procreate files in "Procreate" format for which you want timelapses and put them into the same folder on PC.`n`nClick the "More info" button for "app content" method.
-Gui Add, Button, x352 y112 w80 h23 gMoreInfo, Mo&re Info
-Gui Add, Button, x352 y140 w80 h23 gCredits, &Credits
+Gui Font, s10 Bold, Segoe UI
+Gui Add, Text, x20 y96 w440 h25 cFFFFFF BackgroundTrans Center, Welcome to Procreate Timelapse Batch Exporter
+Gui Font, s9 Normal, Segoe UI
+Gui Add, GroupBox, x8 y88 w461 h70,
+Gui Add, Text, x20 y120 w340 h30, Follow the steps below to export your Procreate timelapse videos.`nThis wizard will guide you through the process.
+Gui Add, Button, x370 y118 w85 h23 gMoreInfo, 📖 Help Guide
+Gui Add, Button, x370 y143 w85 h23 gCredits, ℹ️ Credits
 
-; // OBTAINING INFORMATION
-;Gui Add, GroupBox, x8 y184 w461 h171, 2 -- Obtaining information
-Gui Add, Tab3, x8 y184 w461 h171 vselectedTab gButtonFFMPEGcontextToggle, Using .procreate files|Using app content
+; // STEP 1 - CHOOSE METHOD
+Gui Add, Progress, x8 y168 w5 h98 Background4A90E2 vStep1Bar
+Gui Font, s9 Bold, Segoe UI
+Gui Add, GroupBox, x8 y168 w461 h98, STEP 1 - Choose Your Method
+Gui Font, s9 Normal, Segoe UI
+Gui Add, Text, x20 y188 w435 h16, Select how you want to provide your Procreate files:
+Gui Add, Radio, x32 y210 w200 h20 vMethodChoice Checked gMethodChanged, 🎨 I have .procreate files
+Gui Add, Radio, x32 y235 w200 h20 gMethodChanged, 💾 I have app content (Advanced)
+Gui Add, Text, x250 y210 w205 h42 vMethodDesc, Recommended for most users.`nExport files in Procreate format.
 
-Gui Tab, 1
-Gui Add, Text, x32 y218, All .procreate files in the selected folder will be automatically unzipped and processed.`nA new subfolder "_Extracted" will be made for this task. Do not remove the subfolder`n until you export your timelapses, or you will have to start again.
-Gui Font, Bold
-Gui Add, Button, x32 y278 w416 h23 +Default gProcFolder, &Select a folder with .procreate files
-Gui Font
-Gui Add, Button, x32 y302 w416 h23 gProcExtractedLocate, or Loc&ate an existing "_Extracted" folder
+; // STEP 2 - PREPARE FILES
+Gui Add, Progress, x8 y276 w5 h130 BackgroundD3D3D3 vStep2Bar
+Gui Font, s9 Bold, Segoe UI
+Gui Add, GroupBox, x8 y276 w461 h130, STEP 2 - Prepare Your Files
+Gui Font, s9 Normal, Segoe UI
 
-Gui Tab, 2
-Gui Add, Text, x32 y218 w129 h23 +0x200, RegEx Gallery Folder Filter:
-Gui Add, Edit, x165 y218 w85 h21 vuserRegex, .*e$
-Gui Add, CheckBox, x259 y216 w187 h23 vfilenameToggle, Don't assign filenames (be careful)
-Gui Font, Bold
-Gui Add, Button, x32 y248 w416 h23 gParseFinder, &Select Finder.archive and get a filtered UUID table
-Gui Font
-Gui Add, Button, x32 y272 w416 h23 gLoadUUID, or Loa&d already saved UUID table (won't apply RegEx filter)
-Gui Add, Button, x32 y312 w416 h23 +Disabled gSaveUUID vButtonSaveUUID, S&ave the newly obtained UUID table to continue later
-Gui Tab
+; Simple method controls (shown by default)
+Gui Add, Text, x20 y296 w435 h16 vStep2SimpleText, Select the folder containing your .procreate files:
+Gui Add, Button, x32 y318 w416 h32 +Default gProcFolder vButtonProcFolder, 📁 Select Folder with .procreate Files
+Gui Add, Text, x32 y355 w416 h16 Center vStep2Status, Status: No folder selected yet
+Gui Add, Button, x32 y376 w416 h23 gProcExtractedLocate vButtonProcExtracted, or 🔍 Locate Existing "_Extracted" Folder
 
-; // TIMELAPSE EXPORT
-Gui Add, GroupBox, x8 y360 w461 h108, Timelapse export
-Gui Add, Text, x32 y384 w417 h35, Here you select a folder where all the gallery folders and timelapses will be saved. Exporting may take some time, because the timelapse segments have to be merged.
-Gui Add, Button, x32 y424 w416 h23 +Disabled gExportFFMPEG vButtonExportFFMPEG, Save and &Export timelapses with FFMPEG
+; Advanced method controls (hidden by default)
+Gui Add, Text, x20 y296 w435 h16 vStep2AdvText Hidden, Configure advanced options and select Finder.archive:
+Gui Add, Text, x32 y318 w125 h20 vLabelRegex Hidden +0x200, RegEx Gallery Filter:
+Gui Add, Edit, x160 y318 w80 h21 vuserRegex Hidden, .*e$
+Gui Add, CheckBox, x250 y316 w195 h23 vfilenameToggle Hidden, Don't assign filenames
+Gui Add, Button, x32 y345 w416 h23 gParseFinder vButtonParseFinder Hidden, 📄 Select Finder.archive File
+Gui Add, Button, x32 y370 w200 h23 gLoadUUID vButtonLoadUUID Hidden, 📂 Load Saved UUID Table
+Gui Add, Button, x238 y370 w210 h23 +Disabled gSaveUUID vButtonSaveUUID Hidden, 💾 Save UUID Table
 
-Gui Show, w481 h480, Procreate Timelapse Export
+; // STEP 3 - EXPORT
+Gui Add, Progress, x8 y416 w5 h98 BackgroundD3D3D3 vStep3Bar
+Gui Font, s9 Bold, Segoe UI
+Gui Add, GroupBox, x8 y416 w461 h98, STEP 3 - Export Timelapses
+Gui Font, s9 Normal, Segoe UI
+Gui Add, Text, x20 y436 w435 h32, Select output folder where timelapses will be saved.`nExporting may take some time as segments are merged.
+Gui Add, Button, x32 y473 w416 h32 +Disabled gExportFFMPEG vButtonExportFFMPEG, 🎬 Export Timelapses with FFMPEG
+
+Gui Show, w481 h530, Procreate Timelapse Export - Step by Step Guide
 Return
 
 
 
+
+; // GUI METHOD SWITCHING
+MethodChanged:
+    Gui, Submit, NoHide
+    If (MethodChoice == 1) {
+        ; Show simple method controls
+        GuiControl, Show, Step2SimpleText
+        GuiControl, Show, ButtonProcFolder
+        GuiControl, Show, Step2Status
+        GuiControl, Show, ButtonProcExtracted
+        GuiControl, Text, MethodDesc, Recommended for most users.`nExport files in Procreate format.
+
+        ; Hide advanced method controls
+        GuiControl, Hide, Step2AdvText
+        GuiControl, Hide, LabelRegex
+        GuiControl, Hide, userRegex
+        GuiControl, Hide, filenameToggle
+        GuiControl, Hide, ButtonParseFinder
+        GuiControl, Hide, ButtonLoadUUID
+        GuiControl, Hide, ButtonSaveUUID
+
+        ; Update export button state for simple method
+        If FileExist(extractedPath)
+            GuiControl, Enable, ButtonExportFFMPEG
+        Else
+            GuiControl, Disable, ButtonExportFFMPEG
+    } Else {
+        ; Hide simple method controls
+        GuiControl, Hide, Step2SimpleText
+        GuiControl, Hide, ButtonProcFolder
+        GuiControl, Hide, Step2Status
+        GuiControl, Hide, ButtonProcExtracted
+        GuiControl, Text, MethodDesc, For advanced users.`nProcess Procreate app content`nfrom jailbroken devices.
+
+        ; Show advanced method controls
+        GuiControl, Show, Step2AdvText
+        GuiControl, Show, LabelRegex
+        GuiControl, Show, userRegex
+        GuiControl, Show, filenameToggle
+        GuiControl, Show, ButtonParseFinder
+        GuiControl, Show, ButtonLoadUUID
+        GuiControl, Show, ButtonSaveUUID
+
+        ; Update export button state for advanced method
+        If (content != "" && appcontentPath != "")
+            GuiControl, Enable, ButtonExportFFMPEG
+        Else
+            GuiControl, Disable, ButtonExportFFMPEG
+    }
+    return
 
 ; // GUI APPCONTENT METHOD BUTTONS
 ParseFinder:
@@ -113,6 +177,8 @@ ParseFinder:
         if (content != "" && appcontentPath != "") {
             GuiControl, Enable, ButtonSaveUUID
             GuiControl, Enable, ButtonExportFFMPEG
+            GuiControl, +Background50C878, Step2Bar
+            GuiControl, +Background4A90E2, Step3Bar
         }
     }
     else {
@@ -153,8 +219,11 @@ LoadUUID:
     procPath :=
     if (content != "")
         GuiControl, Enable, ButtonSaveUUID
-    if (content != "" && appcontentPath != "")
+    if (content != "" && appcontentPath != "") {
         GuiControl, Enable, ButtonExportFFMPEG
+        GuiControl, +Background50C878, Step2Bar
+        GuiControl, +Background4A90E2, Step3Bar
+    }
     return
     
 SaveUUID:
@@ -184,9 +253,16 @@ ProcFolder:
     }
     appcontentPath :=
     extractedPath := procPath . "\_Extracted"
+    GuiControl, Text, Step2Status, Status: Extracting files, please wait...
     ExtractAllProcreate(procPath, extractedPath)
-    If FileExist(extractedPath)
+    If FileExist(extractedPath) {
         GuiControl, Enable, ButtonExportFFMPEG
+        GuiControl, Text, Step2Status, Status: ✓ Files extracted successfully! Ready to export.
+        GuiControl, +Background50C878, Step2Bar
+        GuiControl, +Background4A90E2, Step3Bar
+    } Else {
+        GuiControl, Text, Step2Status, Status: ✗ Extraction failed. Please try again.
+    }
     return
 
 ProcExtractedLocate:
@@ -199,19 +275,15 @@ ProcExtractedLocate:
         return
     }
     appcontentPath :=
-    If FileExist(extractedPath)
+    If FileExist(extractedPath) {
         GuiControl, Enable, ButtonExportFFMPEG
+        GuiControl, Text, Step2Status, Status: ✓ Extracted folder located! Ready to export.
+        GuiControl, +Background50C878, Step2Bar
+        GuiControl, +Background4A90E2, Step3Bar
+    }
     return
 
-ButtonFFMPEGcontextToggle:
-    Gui, Submit, NoHide
-    if ((RegexMatch(selectedTab, "\.procreate") && FileExist(extractedPath)) || (RegexMatch(selectedTab, "app content") && content != "" && appcontentPath != ""))
-        GuiControl, Enable, ButtonExportFFMPEG
-    else
-        GuiControl, Disable, ButtonExportFFMPEG
-    return
-    
-; // GUI FFMPEG BUTTON (LAST STEP) 
+; // GUI FFMPEG BUTTON (LAST STEP)
 ExportFFMPEG:
     Gui, Submit, NoHide
     If !FileExist(A_ScriptDir . "\ffmpeg\ffmpeg.exe") {
@@ -226,14 +298,17 @@ ExportFFMPEG:
         MsgBox % "Specified folder doesn't exist"
         return
     }
-    
+
     tempFFMPEG := A_Temp . "\procreate_timelapse_export_FFMPEG.txt"
-    If RegexMatch(selectedTab, "\.procreate")
+    If (MethodChoice == 1)
         FFMPEGExportProcreateExtracted(extractedPath, tempFFMPEG, outputPath)
-    else if RegexMatch(selectedTab, "app content")
+    else
         FFMPEGExportAppContent(content, appcontentPath, tempFFMPEG, outputPath)
     FileDelete, %tempFFMPEG%
-    
+
+    GuiControl, +Background50C878, Step3Bar
+    MsgBox, 64, Export Complete!, Your timelapses have been exported successfully!`n`nOutput location: %outputPath%
+
     return
 
 
