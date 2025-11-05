@@ -51,41 +51,52 @@ Gui Color, F0F0F0
 Gui Add, Picture, x0 y0, %A_Temp%\procreate_timelapse_export_BANNER.png
 
 ; // INTRODUCTION
+Gui Add, Progress, x8 y88 w461 h3 Background4A90E2
 Gui Font, s10 Bold, Segoe UI
-Gui Add, Text, x20 y96 w440 h25 cFFFFFF BackgroundTrans Center, Welcome to Procreate Timelapse Batch Exporter
+Gui Add, Text, x20 y96 w440 h25 c2C3E50 BackgroundTrans Center, Welcome to Procreate Timelapse Batch Exporter
+Gui Font, s8 Normal, Segoe UI
+Gui Add, Text, x20 y120 w340 h30 c555555, Follow the steps below to export your Procreate timelapse videos.`nThis wizard will guide you through the entire process step-by-step.
 Gui Font, s9 Normal, Segoe UI
+Gui Add, Button, x370 y118 w85 h23 gMoreInfo vBtnHelp, 📖 Help Guide
+Gui Add, Button, x370 y143 w85 h23 gCredits vBtnCredits, ℹ️ Credits
 Gui Add, GroupBox, x8 y88 w461 h70,
-Gui Add, Text, x20 y120 w340 h30, Follow the steps below to export your Procreate timelapse videos.`nThis wizard will guide you through the process.
-Gui Add, Button, x370 y118 w85 h23 gMoreInfo, 📖 Help Guide
-Gui Add, Button, x370 y143 w85 h23 gCredits, ℹ️ Credits
 
 ; // STEP 1 - CHOOSE METHOD
 Gui Add, Progress, x8 y168 w5 h98 Background4A90E2 vStep1Bar
 Gui Font, s9 Bold, Segoe UI
 Gui Add, GroupBox, x8 y168 w461 h98, STEP 1 - Choose Your Method
+Gui Font, s8, Segoe UI
+Gui Add, Text, x20 y188 w435 h16 c666666, Select how you want to provide your Procreate files:
 Gui Font, s9 Normal, Segoe UI
-Gui Add, Text, x20 y188 w435 h16, Select how you want to provide your Procreate files:
-Gui Add, Radio, x32 y210 w200 h20 vMethodChoice Checked gMethodChanged, 🎨 I have .procreate files
-Gui Add, Radio, x32 y235 w200 h20 gMethodChanged, 💾 I have app content (Advanced)
-Gui Add, Text, x250 y210 w205 h42 vMethodDesc, Recommended for most users.`nExport files in Procreate format.
+Gui Add, Radio, x32 y210 w200 h20 vMethodChoice Checked gMethodChanged vRadioSimple, 🎨 I have .procreate files
+Gui Add, Radio, x32 y235 w200 h20 gMethodChanged vRadioAdvanced, 💾 I have app content (Advanced)
+Gui Font, s8, Segoe UI
+Gui Add, Text, x250 y210 w205 h50 vMethodDesc c555555, ✓ Recommended for most users`n✓ Export files in Procreate format`n✓ Simple and straightforward
+Gui Font, s9 Normal, Segoe UI
 
 ; // STEP 2 - PREPARE FILES
 Gui Add, Progress, x8 y276 w5 h130 BackgroundD3D3D3 vStep2Bar
 Gui Font, s9 Bold, Segoe UI
 Gui Add, GroupBox, x8 y276 w461 h130, STEP 2 - Prepare Your Files
+Gui Font, s8, Segoe UI
+Gui Add, Text, x20 y296 w435 h16 c666666 vStep2SimpleText, Select the folder containing your .procreate files:
 Gui Font, s9 Normal, Segoe UI
 
 ; Simple method controls (shown by default)
-Gui Add, Text, x20 y296 w435 h16 vStep2SimpleText, Select the folder containing your .procreate files:
 Gui Add, Button, x32 y318 w416 h32 +Default gProcFolder vButtonProcFolder, 📁 Select Folder with .procreate Files
-Gui Add, Text, x32 y355 w416 h16 Center vStep2Status, Status: No folder selected yet
+Gui Font, s8 Italic, Segoe UI
+Gui Add, Text, x32 y355 w416 h16 Center vStep2Status c666666, ⏳ Waiting for folder selection...
+Gui Font, s9 Normal, Segoe UI
 Gui Add, Button, x32 y376 w416 h23 gProcExtractedLocate vButtonProcExtracted, or 🔍 Locate Existing "_Extracted" Folder
 
 ; Advanced method controls (hidden by default)
-Gui Add, Text, x20 y296 w435 h16 vStep2AdvText Hidden, Configure advanced options and select Finder.archive:
+Gui Font, s8, Segoe UI
+Gui Add, Text, x20 y296 w435 h16 c666666 vStep2AdvText Hidden, Configure advanced options and select Finder.archive:
+Gui Font, s8, Segoe UI
 Gui Add, Text, x32 y318 w125 h20 vLabelRegex Hidden +0x200, RegEx Gallery Filter:
 Gui Add, Edit, x160 y318 w80 h21 vuserRegex Hidden, .*e$
-Gui Add, CheckBox, x250 y316 w195 h23 vfilenameToggle Hidden, Don't assign filenames
+Gui Add, CheckBox, x250 y316 w195 h23 vfilenameToggle Hidden, ⚠️ Don't assign filenames
+Gui Font, s9 Normal, Segoe UI
 Gui Add, Button, x32 y345 w416 h23 gParseFinder vButtonParseFinder Hidden, 📄 Select Finder.archive File
 Gui Add, Button, x32 y370 w200 h23 gLoadUUID vButtonLoadUUID Hidden, 📂 Load Saved UUID Table
 Gui Add, Button, x238 y370 w210 h23 +Disabled gSaveUUID vButtonSaveUUID Hidden, 💾 Save UUID Table
@@ -94,12 +105,27 @@ Gui Add, Button, x238 y370 w210 h23 +Disabled gSaveUUID vButtonSaveUUID Hidden, 
 Gui Add, Progress, x8 y416 w5 h98 BackgroundD3D3D3 vStep3Bar
 Gui Font, s9 Bold, Segoe UI
 Gui Add, GroupBox, x8 y416 w461 h98, STEP 3 - Export Timelapses
+Gui Font, s8, Segoe UI
+Gui Add, Text, x20 y436 w435 h30 c666666, Select output folder where timelapses will be saved.`nExporting may take some time as segments are merged.
 Gui Font, s9 Normal, Segoe UI
-Gui Add, Text, x20 y436 w435 h32, Select output folder where timelapses will be saved.`nExporting may take some time as segments are merged.
-Gui Add, Button, x32 y473 w416 h32 +Disabled gExportFFMPEG vButtonExportFFMPEG, 🎬 Export Timelapses with FFMPEG
+Gui Add, Button, x32 y471 w416 h32 +Disabled gExportFFMPEG vButtonExportFFMPEG, 🎬 Export Timelapses with FFMPEG
 
-Gui Show, w481 h530, Procreate Timelapse Export - Step by Step Guide
+; // FOOTER - Quick Tips
+Gui Add, Progress, x8 y520 w461 h3 BackgroundD3D3D3
+Gui Font, s7, Segoe UI
+Gui Add, Text, x20 y528 w440 h16 c888888 Center, 💡 Tip: Keep all extracted files until export is complete • Press F1 for help anytime
+Gui Font, s9 Normal, Segoe UI
+
+Gui Show, w481 h555, Procreate Timelapse Export - Step by Step Guide
+
+; Add tooltips for better user guidance
+CreateTooltips()
 Return
+
+; Keyboard shortcuts
+F1::
+    GoSub, MoreInfo
+    Return
 
 
 
@@ -113,7 +139,7 @@ MethodChanged:
         GuiControl, Show, ButtonProcFolder
         GuiControl, Show, Step2Status
         GuiControl, Show, ButtonProcExtracted
-        GuiControl, Text, MethodDesc, Recommended for most users.`nExport files in Procreate format.
+        GuiControl, Text, MethodDesc, ✓ Recommended for most users`n✓ Export files in Procreate format`n✓ Simple and straightforward
 
         ; Hide advanced method controls
         GuiControl, Hide, Step2AdvText
@@ -135,7 +161,7 @@ MethodChanged:
         GuiControl, Hide, ButtonProcFolder
         GuiControl, Hide, Step2Status
         GuiControl, Hide, ButtonProcExtracted
-        GuiControl, Text, MethodDesc, For advanced users.`nProcess Procreate app content`nfrom jailbroken devices.
+        GuiControl, Text, MethodDesc, ⚠️ For advanced users only`n✓ Process app content directly`n✓ Requires jailbroken iOS device
 
         ; Show advanced method controls
         GuiControl, Show, Step2AdvText
@@ -241,43 +267,51 @@ SaveUUID:
 ProcFolder:
     Gui, Submit, NoHide
     If !FileExist(A_ScriptDir . "\7z\7z.exe") {
-        MsgBox,16,, % "ERROR`n7z/7z.exe is missing and necessary for extraction"
+        MsgBox,16, Missing Dependency, ERROR: 7z/7z.exe is missing!`n`nThis file is required for extracting .procreate files.`nPlease ensure 7z folder exists in the application directory.
         return
     }
-    FileSelectFolder, procPath,,,Select a folder with .procreate files
+    FileSelectFolder, procPath,,,Select a folder containing .procreate files
     If (procPath == "")
         return
     If !FileExist(procPath) {
-        MsgBox % "Specified folder doesn't exist"
+        MsgBox,16, Folder Not Found, The specified folder doesn't exist.`n`nPlease try again and select a valid folder.
         return
     }
     appcontentPath :=
     extractedPath := procPath . "\_Extracted"
-    GuiControl, Text, Step2Status, Status: Extracting files, please wait...
+    GuiControl, Font, Step2Status
+    GuiControl, +c0066CC, Step2Status
+    GuiControl, Text, Step2Status, ⏳ Extracting files, please wait...
     ExtractAllProcreate(procPath, extractedPath)
     If FileExist(extractedPath) {
         GuiControl, Enable, ButtonExportFFMPEG
-        GuiControl, Text, Step2Status, Status: ✓ Files extracted successfully! Ready to export.
+        GuiControl, Font, Step2Status
+        GuiControl, +c008000, Step2Status
+        GuiControl, Text, Step2Status, ✓ Files extracted successfully! Ready to export.
         GuiControl, +Background50C878, Step2Bar
         GuiControl, +Background4A90E2, Step3Bar
     } Else {
-        GuiControl, Text, Step2Status, Status: ✗ Extraction failed. Please try again.
+        GuiControl, Font, Step2Status
+        GuiControl, +cCC0000, Step2Status
+        GuiControl, Text, Step2Status, ✗ Extraction failed. Please try again.
     }
     return
 
 ProcExtractedLocate:
     Gui, Submit, NoHide
-    FileSelectFolder, extractedPath,,,Select a "_Extracted" folder
+    FileSelectFolder, extractedPath,,,Select an existing "_Extracted" folder
     If (extractedPath == "")
         return
     If !FileExist(extractedPath) {
-        MsgBox % "Specified folder doesn't exist"
+        MsgBox,16, Folder Not Found, The specified folder doesn't exist.`n`nPlease try again and select a valid "_Extracted" folder.
         return
     }
     appcontentPath :=
     If FileExist(extractedPath) {
         GuiControl, Enable, ButtonExportFFMPEG
-        GuiControl, Text, Step2Status, Status: ✓ Extracted folder located! Ready to export.
+        GuiControl, Font, Step2Status
+        GuiControl, +c008000, Step2Status
+        GuiControl, Text, Step2Status, ✓ Extracted folder located! Ready to export.
         GuiControl, +Background50C878, Step2Bar
         GuiControl, +Background4A90E2, Step3Bar
     }
@@ -287,15 +321,15 @@ ProcExtractedLocate:
 ExportFFMPEG:
     Gui, Submit, NoHide
     If !FileExist(A_ScriptDir . "\ffmpeg\ffmpeg.exe") {
-        MsgBox,16,, % "ERROR`nffmpeg/ffmpeg.exe is missing and necessary to merge the timelapses"
+        MsgBox,16, Missing Dependency, ERROR: ffmpeg/ffmpeg.exe is missing!`n`nThis file is required to merge timelapse segments.`nPlease ensure ffmpeg folder exists in the application directory.
         return
     }
     ;outputPath = C:\Desktop\output ; for debugging, otherwise selected by user
-    FileSelectFolder, outputPath,,,Select timelapse output folder
+    FileSelectFolder, outputPath,,,Select output folder for exported timelapses
     If (outputPath == "")
         return
     If !FileExist(outputPath) {
-        MsgBox % "Specified folder doesn't exist"
+        MsgBox,16, Folder Not Found, The specified output folder doesn't exist.`n`nPlease try again and select a valid folder.
         return
     }
 
@@ -307,7 +341,7 @@ ExportFFMPEG:
     FileDelete, %tempFFMPEG%
 
     GuiControl, +Background50C878, Step3Bar
-    MsgBox, 64, Export Complete!, Your timelapses have been exported successfully!`n`nOutput location: %outputPath%
+    MsgBox, 64, 🎉 Export Complete!, Your timelapses have been exported successfully!`n`n📁 Output location:`n%outputPath%`n`nYou can now view your timelapse videos!
 
     return
 
@@ -631,7 +665,81 @@ FileReplace(f,content, attemptcount := 10, errorcount := 0) {
     }
 }
 
+; // TOOLTIP FUNCTION
+CreateTooltips() {
+    ; Add helpful tooltips to guide users
+    global
 
+    ; Step 1 tooltips
+    ControlGet, hwnd, Hwnd,, Button1 ; RadioSimple
+    if (hwnd)
+        AddToolTip(hwnd, "Select this option if you have .procreate files exported from your iPad.`nThis is the easiest and recommended method for most users.")
+
+    ControlGet, hwnd, Hwnd,, Button2 ; RadioAdvanced
+    if (hwnd)
+        AddToolTip(hwnd, "Advanced method for processing Procreate app content directly.`nRequires jailbroken iOS device. Only use if you know what you're doing!")
+
+    ; Step 2 tooltips - Simple method
+    ControlGet, hwnd, Hwnd,, Button3 ; ButtonProcFolder
+    if (hwnd)
+        AddToolTip(hwnd, "Click to browse and select the folder containing your .procreate files.`nThe app will automatically extract and prepare them for export.")
+
+    ControlGet, hwnd, Hwnd,, Button4 ; ButtonProcExtracted
+    if (hwnd)
+        AddToolTip(hwnd, "If you've already extracted files before, use this to locate`nthe existing '_Extracted' folder to save time.")
+
+    ; Step 2 tooltips - Advanced method
+    ControlGet, hwnd, Hwnd,, Button9 ; ButtonParseFinder
+    if (hwnd)
+        AddToolTip(hwnd, "Select the Finder.archive file from your Procreate app content.`nThis file contains metadata about all your Procreate canvases.")
+
+    ControlGet, hwnd, Hwnd,, Button10 ; ButtonLoadUUID
+    if (hwnd)
+        AddToolTip(hwnd, "Load a previously saved UUID table to resume where you left off`nwithout having to reprocess everything.")
+
+    ControlGet, hwnd, Hwnd,, Button11 ; ButtonSaveUUID
+    if (hwnd)
+        AddToolTip(hwnd, "Save the UUID table for later use. This allows you to export`ntimelapses at a later time without reprocessing.")
+
+    ; Step 3 tooltips
+    ControlGet, hwnd, Hwnd,, Button5 ; ButtonExportFFMPEG
+    if (hwnd)
+        AddToolTip(hwnd, "Final step! Select output folder and export all timelapses.`nThis may take a while depending on the number of files.")
+
+    ; Help buttons
+    ControlGet, hwnd, Hwnd,, Button6 ; BtnHelp
+    if (hwnd)
+        AddToolTip(hwnd, "Click for detailed instructions about the app content method`nand advanced features. Press F1 anytime for quick help.")
+
+    ControlGet, hwnd, Hwnd,, Button7 ; BtnCredits
+    if (hwnd)
+        AddToolTip(hwnd, "View credits and information about the tools and libraries`nused in this application.")
+}
+
+AddToolTip(hwnd, text) {
+    static TTM_ADDTOOL := 0x432
+    static TTF_IDISHWND := 0x0001
+    static TTF_SUBCLASS := 0x0010
+    static hTT := 0
+
+    if (!hTT) {
+        hTT := DllCall("CreateWindowEx", "UInt", 0, "Str", "tooltips_class32", "Ptr", 0
+            , "UInt", 0x80000002, "Int", 0, "Int", 0, "Int", 0, "Int", 0
+            , "Ptr", WinExist(), "Ptr", 0, "Ptr", 0, "Ptr", 0, "Ptr")
+
+        ; Set tooltip delay times (longer display time)
+        DllCall("SendMessage", "Ptr", hTT, "UInt", 0x403, "Ptr", 3, "Ptr", 30000) ; TTDT_AUTOPOP
+    }
+
+    VarSetCapacity(TOOLINFO, size := 48 + (A_PtrSize * 6), 0)
+    NumPut(size, TOOLINFO, 0, "UInt")
+    NumPut(TTF_IDISHWND | TTF_SUBCLASS, TOOLINFO, 4, "UInt")
+    NumPut(WinExist(), TOOLINFO, 8, "Ptr")
+    NumPut(hwnd, TOOLINFO, 8 + A_PtrSize, "Ptr")
+    NumPut(&text, TOOLINFO, 48 + (A_PtrSize * 3), "Ptr")
+
+    return DllCall("SendMessage", "Ptr", hTT, "UInt", TTM_ADDTOOL, "Ptr", 0, "Ptr", &TOOLINFO)
+}
 
 
 ; // THIRD PARTY FUNCTION DEFINITIONS
